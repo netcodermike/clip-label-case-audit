@@ -1,0 +1,33 @@
+{
+  "command": [
+    "pwsh",
+    "-NoProfile",
+    "-File",
+    "app.ps1"
+  ],
+  "sample": "sample.json",
+  "invalid": "invalid.json",
+  "expected": [
+    [
+      "session-03-near.wav",
+      true,
+      2
+    ],
+    [
+      "room-tone.wav",
+      false,
+      1
+    ],
+    [
+      "room-tone.flac",
+      false,
+      1
+    ],
+    [
+      "caf\u00e9-take-2.wav",
+      true,
+      2
+    ]
+  ],
+  "arguments": []
+}

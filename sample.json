@@ -1,0 +1,28 @@
+{
+  "clips": [
+    {
+      "source": "card A",
+      "filename": "Session_03 (Near).WAV"
+    },
+    {
+      "source": "card B",
+      "filename": "session-03_near.wav"
+    },
+    {
+      "source": "card A",
+      "filename": "Room Tone.WAV"
+    },
+    {
+      "source": "converted",
+      "filename": "room_tone.FLAC"
+    },
+    {
+      "source": "card A",
+      "filename": "Caf\u00e9 Take 2.wav"
+    },
+    {
+      "source": "card B",
+      "filename": "CAFE\u0301_TAKE_2.WAV"
+    }
+  ]
+}
