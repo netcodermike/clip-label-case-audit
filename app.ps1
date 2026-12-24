@@ -36,17 +36,18 @@ function Get-Report($document) {
         $labels[$key].Add([ordered]@{ source=$clip.source; filename=$clip.filename })
     }
     $rows = [System.Collections.Generic.List[object]]::new()
+    $affected = 0
     $collisions = 0
     foreach ($key in $keys) {
         $members = $labels[$key]
-        if ($members.Count -gt 1) { $collisions++ }
+        if ($members.Count -gt 1) { $collisions++; $affected += $members.Count }
         $rows.Add([ordered]@{ label=$key; isCollision=$members.Count -gt 1; clips=$members.ToArray() })
     }
-    return [ordered]@{ clipCount=$document.clips.Count; collisionCount=$collisions; labels=$rows.ToArray() }
+    return [ordered]@{ clipsInCollisions=$affected; clipCount=$document.clips.Count; collisionCount=$collisions; labels=$rows.ToArray() }
 }
 
 try {
-    $document = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json -AsHashtable
+    $document = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json -AsHashtable -NoEnumerate
     Get-Report $document | ConvertTo-Json -Depth 12 -Compress
 } catch {
     [Console]::Error.WriteLine($_.Exception.Message)
